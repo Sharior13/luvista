@@ -4,7 +4,7 @@
 
 **Your music, your files.** A fast, offline desktop music player for Windows, built with C++, [Slint](https://slint.dev) and [miniaudio](https://miniaud.io).
 
-![Luvista home screen](docs/screenshots/home.png)
+![Luvista home screen](docs/screenshots/login.png)
 
 </div>
 
