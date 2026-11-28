@@ -35,7 +35,8 @@ export component NavItem inherits Rectangle {
     //nav item label
     Text {
         x: 38px;
-        width: max(0px, parent.width - 38px - 56px);
+        //the count can grow past 3 digits, so the label gives up whatever room the count needs
+        width: max(0px, parent.width - 38px - 56px - max(0px, count-text.width - 36px));
         height: parent.height;
         text: root.label;
         color: Theme.text-primary;
@@ -47,8 +48,9 @@ export component NavItem inherits Rectangle {
     }
 
     //nav item song count
-    Text {
-        width: 36px;
+    count-text := Text {
+        //36px fits 3 digits; wider counts (1000+) grow to their text instead of being clipped
+        width: max(36px, self.preferred-width);
         x: parent.width - self.width - 18px;
         height: parent.height;
         text: root.count;
